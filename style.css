@@ -1,0 +1,128 @@
+body {
+    margin: 0;
+    background-color: #05070a;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+}
+
+.sunflower-box {
+    position: relative;
+    width: 300px;
+    height: 380px; /* Tamaño controlado para Firefox */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0.9); /* Ajuste preventivo de escala */
+}
+
+/* TALLO */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 0;
+    background: linear-gradient(to top, #1b5e20, #4caf50);
+    border-radius: 8px;
+    transition: height 1.5s ease-out;
+    z-index: 10;
+}
+
+/* HOJAS GRANDES */
+.leaf {
+    position: absolute;
+    width: 100px;
+    height: 55px;
+    background: #2e7d32;
+    border-radius: 2px 50% 5px 50%;
+    opacity: 0;
+    transition: 0.8s;
+    box-shadow: inset 6px -6px 12px rgba(0,0,0,0.4);
+}
+.leaf-left { left: -95px; top: 120px; transform: rotate(-35deg) scale(0); }
+.leaf-right { right: -95px; top: 220px; transform: rotate(125deg) scale(0); }
+.leaf-show { opacity: 1; transform: scale(1) !important; }
+
+/* PÉTALOS */
+.petal {
+    position: absolute;
+    width: 50px;
+    height: 130px;
+    border-radius: 50% 50% 10% 10% / 80% 80% 20% 20%;
+    top: 10%;
+    left: 50%;
+    transform-origin: bottom center;
+    opacity: 0;
+    z-index: 2;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.5), inset 0 -10px 15px rgba(0,0,0,0.2);
+}
+.yellow { background: linear-gradient(to top, #f9a825, #ffeb3b); }
+.orange { background: linear-gradient(to top, #e65100, #f9a825); width: 42px; height: 105px; z-index: 3; }
+
+@keyframes petalFall {
+    0% { transform: translate(-50%, -100vh) rotate(0deg); opacity: 0; }
+    100% { transform: translate(-50%, -100%) rotate(var(--angle)); opacity: 1; }
+}
+.animate-petal { animation: petalFall 1.2s ease-out forwards; }
+
+.center {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #5d4037 0%, #2b1d1a 100%);
+    border-radius: 50%;
+    top: 10%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 15;
+    border: 5px solid #3e2723;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+
+/* TEXTO GRANDE */
+.text-container { margin-top: 15px; opacity: 0; transition: 2s; text-align: center; }
+h1 { color: #ffeb3b; font-size: 3.5rem; margin: 5px 0; text-shadow: 0 0 15px rgba(255, 235, 59, 0.6); }
+p { font-style: italic; color: #fdd835; font-size: 1.8rem; margin: 0; }
+
+button {
+    background: #ffeb3b; border: none; padding: 15px 50px; border-radius: 35px;
+    font-weight: bold; cursor: pointer; margin-top: 25px; font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(255, 235, 59, 0.4);
+    transition: 0.3s;
+}
+
+/* LLUVIA DE PÉTALOS DE FONDO */
+#falling-petals-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1; overflow: hidden;
+}
+.ambient-petal {
+    position: absolute;
+    background: linear-gradient(to bottom, #ffeb3b, #f9a825);
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.6;
+    animation: fall linear forwards;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+}
