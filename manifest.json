@@ -8,7 +8,7 @@
   "theme_color": "#05070a",
   "icons": [
     {
-      "src": "https://via.placeholder.com/512.png",
+      "src": "https://raw.githubusercontent.com/au45minkali-wq/girasol-magico/main/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
